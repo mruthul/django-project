@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-7"><img src="{{ item.image.url }}" class="img-fluid rounded shadow-sm" alt="{{ item.name }}"></div>
+  <div class="col-md-5">
+    <h1 class="h3">{{ item.name }}</h1>
+    <dl class="row">
+      <dt class="col-4">Brand</dt><dd class="col-8">{{ item.brand }}</dd>
+      <dt class="col-4">Year</dt><dd class="col-8">{{ item.year }}</dd>
+      <dt class="col-4">Added by</dt><dd class="col-8">{{ item.owner.get_username }}</dd>
+      <dt class="col-4">Status</dt><dd class="col-8">{% if item.is_published %}Published{% else %}Draft{% endif %}</dd>
+    </dl>
+    {% if item.description %}<p>{{ item.description|linebreaksbr }}</p>{% endif %}
+    {% if user == item.owner %}
+      <a class="btn btn-outline-primary" href="{% url 'gallery:update' item.pk %}">Edit</a>
+      <a class="btn btn-outline-danger" href="{% url 'gallery:delete' item.pk %}">Delete</a>
+    {% endif %}
+    <a class="btn btn-link" href="{% url 'gallery:list' %}">Back to gallery</a>
+  </div>
+</div>
+{% endblock %}

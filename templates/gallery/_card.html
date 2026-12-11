@@ -1,0 +1,10 @@
+<div class="col">
+  <div class="card h-100 shadow-sm">
+    <a href="{{ item.get_absolute_url }}"><img src="{{ item.image.url }}" class="card-img-top item-thumb" alt="{{ item.name }}" loading="lazy"></a>
+    <div class="card-body">
+      <h2 class="h6 card-title mb-1"><a class="stretched-link text-decoration-none" href="{{ item.get_absolute_url }}">{{ item.name }}</a></h2>
+      <p class="card-text text-muted small mb-0">{{ item.brand }} · {{ item.year }}</p>
+      {% if not item.is_published %}<span class="badge text-bg-secondary mt-2">Draft</span>{% endif %}
+    </div>
+  </div>
+</div>

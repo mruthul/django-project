@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Gallery{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <h1 class="h3 mb-0">Gallery</h1>
+  <form method="get" class="row g-2 align-items-end" role="search">
+    <div class="col-auto"><input class="form-control" type="search" name="q" placeholder="Search" value="{{ filter_form.q.value|default:'' }}" aria-label="Search"></div>
+    <div class="col-auto"><input class="form-control" type="text" name="brand" placeholder="Brand" value="{{ filter_form.brand.value|default:'' }}" aria-label="Brand"></div>
+    <div class="col-auto"><input class="form-control" type="number" name="year" placeholder="Year" value="{{ filter_form.year.value|default:'' }}" aria-label="Year" style="width:7rem"></div>
+    <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Filter</button></div>
+  </form>
+</div>
+{% if items %}
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    {% for item in items %}{% include "gallery/_card.html" %}{% endfor %}
+  </div>
+  {% include "_pagination.html" %}
+{% else %}
+  <p class="text-muted">No items found.</p>
+{% endif %}
+{% endblock %}
